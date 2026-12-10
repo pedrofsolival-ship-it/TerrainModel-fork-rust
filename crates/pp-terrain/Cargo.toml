@@ -18,9 +18,6 @@ pp-map.workspace = true
 
 [dev-dependencies]
 approx.workspace = true
-# Phase 3 batch 13: the Skia text metrics with which the C# reference tool read the map (no cycle: pp-skia does
-# not depend on pp-terrain).
-pp-skia = { path = "../pp-skia" }
 
 [lints]
 workspace = true

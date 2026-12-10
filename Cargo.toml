@@ -1,0 +1,42 @@
+# Terrain model of Purple Pen (Rust port), moved out of the purplepen-Rust workspace.
+# pp-terrain: contour network, levels, surfaces and climb measurement; pp-terrain-cli: its command line tool.
+# The map reader and the .NET compatibility helpers stay in purplepen-Rust and are taken from it as git
+# dependencies pinned to one commit.
+
+[workspace]
+resolver = "3"
+members = ["crates/pp-terrain", "crates/pp-terrain-cli"]
+
+[workspace.package]
+version = "0.2.1"
+edition = "2024"
+publish = false
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+# float_roundtrip: without it some doubles of the reference files are read 1 ulp off.
+serde_json = { version = "1.0.154", features = ["float_roundtrip"] }
+geo = "0.33.1"
+rstar = "0.14.0"
+spade = "2.15.1"
+approx = "0.5.1"
+pp-terrain = { path = "crates/pp-terrain" }
+pp-dotnet = { git = "https://github.com/pedrofsolival-ship-it/purplepen-Rust", rev = "c162838ef9a4bedff50158683ee5b8a8fefd6519" }
+pp-graphics = { git = "https://github.com/pedrofsolival-ship-it/purplepen-Rust", rev = "c162838ef9a4bedff50158683ee5b8a8fefd6519" }
+pp-map = { git = "https://github.com/pedrofsolival-ship-it/purplepen-Rust", rev = "c162838ef9a4bedff50158683ee5b8a8fefd6519" }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+unwrap_used = "warn"
+expect_used = "warn"
+
+# The numeric tests (thin-plate spline, triangulation) are too slow without optimisation.
+[profile.dev]
+opt-level = 2
+debug = "line-tables-only"
+
+[profile.release]
+lto = "thin"
